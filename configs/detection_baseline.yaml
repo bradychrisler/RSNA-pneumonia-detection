@@ -1,0 +1,24 @@
+# Configuration for RSNA Pneumonia Detection Challenge
+# Faster R-CNN baseline model
+
+model:
+  name: "fasterrcnn_resnet50_fpn"
+  pretrained: true
+  num_classes: 2  # background + pneumonia
+
+data:
+  train_csv: "data/detection/processed/train_metadata.csv"
+  val_csv: "data/detection/processed/val_metadata.csv"
+  image_root: "data/detection/processed"
+  image_size: 512
+  batch_size: 4  # Smaller batch size for detection models
+  num_workers: 4
+
+training:
+  epochs: 10
+  lr: 0.0001  # Lower learning rate for fine-tuning detection models
+  weight_decay: 0.0001
+  output_dir: "outputs/detection"
+
+seed: 42
+
